@@ -1,6 +1,7 @@
 from random import choices
 from django.db import models
 
+
 sn = [
    (1, 'Season 1'),
    (2, 'Season 2'),
