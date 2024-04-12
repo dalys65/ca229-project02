@@ -1,6 +1,6 @@
 from random import choices
 from django.db import models
-
+from django.urls import reverse
 
 sn = [
    (1, 'Season 1'),
@@ -26,8 +26,12 @@ class Episode(models.Model):
     directed_by = models.CharField(max_length=60)
     written_by = models.CharField(max_length=60)
 
+
     def __str__(self):
         return self.title
+        
+    def get_absolute_url(self):
+        return reverse('episodedetail')
 
 
 class Season(models.Model):
@@ -42,9 +46,13 @@ class Season(models.Model):
 class Character(models.Model):
     name = models.CharField(max_length=50)
     played_by = models.CharField(max_length=50)
+    pic = models.ImageField(default = 'placeholder.png', blank = True)
 
     def __str__(self):
         return self.played_by
+
+    def get_absolute_url(self):
+        return reverse('characterdetail')
         
 class Award(models.Model):
     actor = models.ForeignKey(Character, on_delete=models.CASCADE)
@@ -54,3 +62,12 @@ class Award(models.Model):
 
     def __str__(self):
         return f'{self.actor} - {self.get_award_display()}'
+
+
+class ShowAwards(models.Model):
+    award = models.CharField(max_length=50, default='Unknown')
+    type = models.CharField(max_length=50, default='Unknown')
+    year = models.CharField(max_length=4, default='Unknown')
+
+    def __str__(self):
+        return self.award

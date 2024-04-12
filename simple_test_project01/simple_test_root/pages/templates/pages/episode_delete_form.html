@@ -1,0 +1,16 @@
+{% extends "base2.html" %}
+{% load static %}
+
+
+{% block content %}
+<h2>Delete Area</h2>
+<form method="post">
+<div>
+  {% csrf_token %}
+  <p>Are you sure you want to delete "{{  }}"?</p>
+  <input type="submit" value="Confirm" />
+</div>
+<h3> Below is a list of all the areas and their corrosponding area types. To delete an area, delete the "1" from the current browser URL and replace it with the number of the area you would like to delete</h3>
+
+{% endblock %}
+

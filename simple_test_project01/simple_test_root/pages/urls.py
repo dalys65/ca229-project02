@@ -7,4 +7,7 @@ urlpatterns = [
     path('seasons/', views.SeasonList.as_view(), name='Season_list'),
     path('characters/', views.CharacterList.as_view(), name='Character_list'),
     path('award/', views.AwardList.as_view(), name='Award_list'),
+    path('showaward/', views.ShowAward.as_view(), name='Show_award'),
+    path('episode/<pk>', views.EpisodeDetail.as_view(), name='episodedetail'),
+    path('character/<pk>', views.CharacterDetail.as_view(), name='characterdetail'),
 ]

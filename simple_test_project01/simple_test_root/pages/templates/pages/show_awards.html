@@ -1,0 +1,12 @@
+{% extends "base2.html" %}
+{% load static %}
+
+{% block content %}
+<div id="main-content">
+    <h1> List of Awards won by the show </h1>
+    {% for i in Show_award %}
+        {{i.award}} - {{i.type}} {{i.year}}
+        <ol></ol>
+    {% endfor %}
+</div>
+{% endblock %}
