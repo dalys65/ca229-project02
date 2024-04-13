@@ -3,8 +3,18 @@
 
 {% block content %}
 <h1> List of Characters </h1>
-    {% for char in Character_list %}
-    {{ char.name }}, played by: {{ char.played_by }} <img src="{{char.pic.url}}" alt="{{char.name}} Image">
-    <ol></ol>
-    {% endfor %}
+{% for char in Character_list %}
+<div class="flip-box">
+    <div class="flip-box-inner">
+        <div class="flip-box-front">
+            <img src="{{ char.pic.url }}" alt="{{ char.name }} Image" style="width:300px;height:200px">
+        </div>
+        <div class="flip-box-back">
+            <h2>{{ char.name }}</h2>
+            <p>Played by: {{ char.played_by }}</p>
+        </div>
+    </div>
+</div>
+{% endfor %}
 {% endblock %}
+
