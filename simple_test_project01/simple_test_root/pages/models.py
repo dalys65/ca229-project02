@@ -25,13 +25,14 @@ class Episode(models.Model):
     rating = models.FloatField(null=True)
     directed_by = models.CharField(max_length=60)
     written_by = models.CharField(max_length=60)
+    overall = models.IntegerField(default=0)
 
 
     def __str__(self):
         return self.title
         
     def get_absolute_url(self):
-        return reverse('episodedetail')
+        return reverse('episodedetail', kwargs={'overall':self.overall})
 
 
 class Season(models.Model):
@@ -47,12 +48,13 @@ class Character(models.Model):
     name = models.CharField(max_length=50)
     played_by = models.CharField(max_length=50)
     pic = models.ImageField(default = 'placeholder.png', blank = True)
+    overall = models.IntegerField(default=0)
 
     def __str__(self):
         return self.played_by
 
     def get_absolute_url(self):
-        return reverse('characterdetail')
+        return reverse('characterdetail', kwargs={'overall':self.overall})
         
 class Award(models.Model):
     actor = models.ForeignKey(Character, on_delete=models.CASCADE)

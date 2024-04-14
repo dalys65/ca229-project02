@@ -3,11 +3,11 @@ from . import views
 
 urlpatterns = [
     path('', views.index, name='index'),
-    path('episodes/', views.EpisodeList.as_view(), name='Episode_list'),
+    path('episode/', views.EpisodeList.as_view(), name='Episode_list'),
     path('seasons/', views.SeasonList.as_view(), name='Season_list'),
-    path('characters/', views.CharacterList.as_view(), name='Character_list'),
+    path('character/', views.CharacterList.as_view(), name='Character_list'),
     path('award/', views.AwardList.as_view(), name='Award_list'),
     path('showaward/', views.ShowAward.as_view(), name='Show_award'),
-    path('episode/<pk>', views.EpisodeDetail.as_view(), name='episodedetail'),
-    path('character/<pk>', views.CharacterDetail.as_view(), name='characterdetail'),
+    path('episode/<int:overall>/', views.EpisodeDetail.as_view(), name='episodedetail'),
+    path('character/<int:overall>/', views.CharacterDetail.as_view(), name='characterdetail'),
 ]

@@ -6,8 +6,9 @@
 
 <div id="main-content">
     {% for episode in Episode_list %}
-   Episode Name: {{ episode.title}}. Season: {{episode.season}} Episode Number: {{episode.number}}
+   Name: <a href="{{ episode.overall }}">{{episode.title}}</a>. Season: {{episode.season}} Episode Number: {{episode.number}}
     <ol></ol>
+    
 {% endfor %}
 </div>
 {% endblock %}

@@ -21,7 +21,7 @@
       <li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="{% url 'Episode_list' %}">Episodes <span class="caret"></span></a>
         <ul class="dropdown-menu">
           <li><a href="{% url 'Episode_list' %}">Episodes List</a></li>
-          <li><a href="{% url 'episodedetail' pk=1 %}">Detailed View of Episodes</a></li>
+          <li><a href="{% url 'episodedetail' overall=1 %}">Detailed View of Episodes</a></li>
           
 
         </ul>
@@ -36,7 +36,7 @@
       <li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="{% url 'Character_list' %}">Characters <span class="caret"></span></a>
         <ul class="dropdown-menu">
           <li><a href="{% url 'Character_list' %}">List of Characters</a></li>
-          <li><a href="{% url 'characterdetail' pk=1 %}">Detailed Character View</a></li>
+          <li><a href="{% url 'characterdetail' overall=1 %}">Detailed Character View</a></li>
         </ul>
       </li>
 

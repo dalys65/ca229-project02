@@ -8,6 +8,7 @@ from django.views.generic import ListView, DetailView
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
 from . models import Episode, Season, Character, Award, ShowAwards
 from django.urls import reverse_lazy
+from django.shortcuts import get_object_or_404
 
 def index(request):
     return render(request, 'pages/index.html')
@@ -21,6 +22,11 @@ class EpisodeDetail(DetailView):
     model = Episode
     template_name = 'pages/episode_details.html'
     pic = 'pic'
+    context_object_name = 'episode'
+
+    def get_object(self):
+        overall = self.kwargs.get('overall')
+        return get_object_or_404(Episode, overall=overall)
 
 #-------------------------------------------
 
@@ -40,6 +46,11 @@ class CharacterList(ListView):
 class CharacterDetail(DeleteView):
     model = Character
     template_name = 'pages/character_details.html'
+    context_object_name = 'character'
+
+    def get_object(self):
+        overall = self.kwargs.get('overall')
+        return get_object_or_404(Character, overall=overall)
 
 
 #-------------------------------------------
