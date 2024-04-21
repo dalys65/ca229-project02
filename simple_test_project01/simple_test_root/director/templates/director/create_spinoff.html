@@ -1,0 +1,12 @@
+{% extends "base3.html" %}
+{% load static %}
+
+{% block content %}
+<h2>Create Spin off Show</h2>
+<form method="post">
+<div>
+  {% csrf_token %} {{ form.as_p }}
+  <input type="submit" value="Submit" />
+</div>
+</form>
+{% endblock %}

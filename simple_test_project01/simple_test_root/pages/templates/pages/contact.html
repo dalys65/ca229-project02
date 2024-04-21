@@ -1,0 +1,24 @@
+{% extends "base2.html" %}
+{% load static %}
+{% block content %}
+    <h1>Contact us</h1>
+    {% if submitted %}
+        <p class="success">
+           Your message was submitted successfully! Thank you.
+        </p>
+    {% else %}
+        <div class="center-table"> <!-- Wrap the table with a div and apply CSS styles -->
+            <form action="{% url 'contact' %}" method="post" novalidate>
+                <table>
+                    {{ form.as_table }}
+                    <tr>
+                        <td>&nbsp;</td>
+                        <td><input type="submit" value="Submit"></td>
+                    </tr>
+                </table>
+                {% csrf_token %}
+            </form>
+        </div>
+    {% endif %}
+{% endblock %}
+

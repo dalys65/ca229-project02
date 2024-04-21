@@ -73,3 +73,19 @@ class ShowAwards(models.Model):
 
     def __str__(self):
         return self.award
+
+
+class FanFavourite(models.Model):
+    char = models.ForeignKey(Character, on_delete=models.CASCADE)
+    episodes = models.ForeignKey(Episode, on_delete=models.CASCADE)
+    num = models.IntegerField(default=0)
+
+    def get_absolute_url(self):
+        return reverse('Favourites_list')
+
+class Page(models.Model):
+    title = models.CharField(max_length=20)
+    permalink = models.CharField(max_length=12, unique=True)
+
+    def __str__(self):
+        return self.title

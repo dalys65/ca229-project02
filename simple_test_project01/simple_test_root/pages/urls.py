@@ -10,4 +10,8 @@ urlpatterns = [
     path('showaward/', views.ShowAward.as_view(), name='Show_award'),
     path('episode/<int:overall>/', views.EpisodeDetail.as_view(), name='episodedetail'),
     path('character/<int:overall>/', views.CharacterDetail.as_view(), name='characterdetail'),
+    path('favourites/', views.FavouritesList.as_view(), name='Favourites_list'),
+    path('favourites/ep_create', views.AddEpisode.as_view(), name="addepisode"),
+    path('favourites/delete/<int:num>', views.EpisodeDelete.as_view(), name='episodedelete'),
+    path('contact/', views.contact, name='contact'),
 ]

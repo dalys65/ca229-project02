@@ -46,6 +46,25 @@
           <li><a href="{% url 'Show_award'  %}">Show Awards</a></li>
         </ul>
       </li>
+
+      <li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="{% url 'Favourites_list' %}"> Favourites <span class="caret"></span></a>
+        <ul class="dropdown-menu">
+          <li><a href="{% url 'Favourites_list' %}">Favourites List</a></li>
+          <li><a href="{% url 'addepisode' %}">Create episode</a></li>
+          <li><a href="{% url 'episodedelete' num=1 %}">Delete a Favourite</a></li>
+
+        </ul>
+      </li>
+      <li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="{% url 'contact' %}">Contact Form<span class="caret"></span></a>
+        <ul class="dropdown-menu">
+          <li><a href="{% url 'contact' %}">Contact Form</a></li>
+        </ul>
+      </li>
+      <li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="{% url 'director_index' %}"> Directors View <span class="caret"></span></a>
+        <ul class="dropdown-menu">
+          <li><a href="{% url 'director_index' %}">Directors View</a></li>
+        </ul>
+      </li>
     </ul>
   </div>
 </nav>

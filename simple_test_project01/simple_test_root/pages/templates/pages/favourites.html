@@ -1,0 +1,17 @@
+{% extends "base2.html" %}
+{% load static %}
+
+{% block content %}
+<div id="main-content">
+    <h1> Your Favourites </h1>
+    <h2>Characters</h2>
+    {% for i in Favourites_list %}
+        <li>{{i.num}} . {{i.char}}</li>   <ol></ol>
+       
+    {% endfor %}
+   <h2> Episodes</h2>
+    {% for i in Favourites_list %}
+       <li>{{i.num}} . {{i.episodes}}</li> 
+    {% endfor %}
+</div>
+{% endblock %}

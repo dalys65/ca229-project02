@@ -1,0 +1,10 @@
+{% extends "base3.html" %}
+{% load static %}
+
+{% block content %}
+<h2>Spin off Show</h2>
+{% for a in SpinOffList %}
+      <li>The show will be called {{a.name}}. It will be based on the charater {{a.char}} from Breaking Bad. {{a.explanation}}</li> 
+        <ol></ol>
+    {% endfor %}
+{% endblock %}
